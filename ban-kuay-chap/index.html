@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <title>แบบจำลองบ้านก๋วยจั๊บ</title>
-<meta name="description" content="แบบจำลอง 3 มิติของร้านก๋วยจั๊บ เดินชมได้ตั้งแต่ริมถนน ลานหน้าร้าน โต๊ะนั่ง ไปจนถึงในร้าน เลือกมุมมอง เปิดเส้นบอกขนาด ถอดหลังคา สลับกลางวันกลางคืน และมีโหมดขายก๋วยจั๊บที่เคาน์เตอร์ ตักวัตถุดิบ ชงน้ำ หยิบน้ำขวดจากตู้แช่ เสิร์ฟลูกค้า Interactive 3D restaurant walkthrough, virtual tour, noodle shop cooking game.">
+<meta name="description" content="แบบจำลอง 3 มิติของร้านก๋วยจั๊บ เดินชมได้ตั้งแต่ริมถนน ลานหน้าร้าน โต๊ะนั่ง ไปจนถึงในร้าน เลือกมุมมอง เปิดเส้นบอกขนาด ถอดหลังคา สลับกลางวันกลางคืน และมีโหมดขายก๋วยจั๊บที่เคาน์เตอร์ ตักวัตถุดิบ ชงน้ำ หยิบน้ำขวดจากตู้แช่ เสิร์ฟลูกค้า เก็บเงินอัปเกรดร้าน หรือเล่นเป็นลูกค้า สั่งอาหาร นั่งโต๊ะ ปรุงรส แล้วกิน Interactive 3D restaurant walkthrough, virtual tour, noodle shop cooking game. สลับภาษาไทย English 中文 และ pinyin ได้">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Anuphan:wght@400;500;600&display=swap">
 <style>
@@ -17,37 +17,51 @@ button,input{font:inherit;color:inherit}
 </style></head><body>
 <canvas id="c" aria-label="แบบจำลอง 3 มิติของร้าน ลากเพื่อหันมอง ใช้ปุ่ม W A S D เพื่อเดิน กด V เพื่อสลับมุมมองบุคคลที่ 1 กับ 3" tabindex="0"></canvas>
 <style>
-header{position:fixed;left:16px;top:14px;background:var(--wood);color:#fff;padding:9px 18px 11px;border-radius:6px;box-shadow:0 3px 14px #0005;pointer-events:none;max-width:calc(100% - 32px)}
+header{position:fixed;left:20px;top:12px;color:#fff;text-shadow:0 2px 3px #2a120aee,0 0 16px #2a120acc;pointer-events:none;max-width:calc(100% - 32px)}
 h1{font:700 30px/1.65 Mali,cursive;margin:0}
-header p span{white-space:nowrap}header,#tools,#depth,#dock,#joy{z-index:2}
+header p span{white-space:nowrap}header::before{content:'';position:fixed;inset:0 0 auto;height:120px;background:linear-gradient(#1a0b0599,#0000);z-index:-1}header,#tools,#depth,#dock,#joy{z-index:2}
 header p{margin:0;font-size:14px;line-height:1.4}
-#tools{position:fixed;right:16px;top:14px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
-#tools button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--paper);box-shadow:0 2px 10px #0004;cursor:pointer;font-weight:500;text-align:left}
-#tools button[aria-pressed=true]{background:var(--green);color:#fff}
-#depth{position:fixed;right:16px;top:274px;width:236px;background:var(--paper);border-radius:6px;padding:12px 16px;box-shadow:0 2px 10px #0004;font-size:14px}
+#corner{position:fixed;right:16px;top:14px;z-index:3;display:flex;gap:8px}#bLang{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:#2d170ecc;color:#fff;cursor:pointer;font-weight:500}#bLang svg{width:19px;height:19px;flex:none}#bLang[aria-expanded=true]{background:#ffd23e;color:var(--ink)}
+.langs button{min-height:44px;border:0;border-radius:6px;padding:0 14px;cursor:pointer;font-weight:500;background:#f1ebe2;color:var(--ink);white-space:nowrap}.langs button[aria-pressed=true]{background:#ffd23e!important;color:var(--ink)!important}
+#langs{position:fixed;right:16px;top:66px;z-index:4;display:flex;flex-direction:column;gap:6px;background:var(--paper);padding:8px;border-radius:8px;box-shadow:0 4px 22px #0007}#langs[hidden]{display:none}#langs button{text-align:left}body.sell #corner,body.bare #corner,body.sell #langs{display:none}
+.py ruby{ruby-align:center}.py rt{font-size:11px;line-height:1.15;font-weight:400;letter-spacing:0;padding:0 1px;-webkit-user-select:none;user-select:none}.pinyin h1 rt{font-size:12px}html.pinyin body.sell #say{margin-top:16px}@media(max-width:600px){#hLangs{display:grid;grid-template-columns:1fr 1fr}}html[lang=zh-CN] body{font-family:Anuphan,"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}html[lang=zh-CN] :is(h1,h2){font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif!important}
+#bMenu{position:relative;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#2d170ecc;color:#fff;cursor:pointer;font-weight:500}#bMenu[aria-expanded=true]{background:#ffd23e;color:var(--ink)}#bMenu.can[aria-expanded=false]::after{content:'';position:absolute;right:-4px;top:-4px;width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid #fff}
+body:not(.nav) :is(#tools,#views,#depth){display:none!important}body:not(.nav) #dock{background:none}@media(max-width:600px){body.nav #pops{display:none}}
+#tools{position:fixed;right:16px;top:66px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+#tools button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#2d170ecc;color:#fff;cursor:pointer;font-weight:500;text-align:left}#tools button:hover,#views button:hover{background:#4a281acc}
+#tools button[aria-pressed=true]{background:#ffd23e;color:var(--ink)}
+#bShow{position:fixed;right:16px;top:14px;z-index:2;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#2d170e80;color:#fff;cursor:pointer}#bShow[hidden]{display:none}body.bare :is(header,#tools,#dock,#depth,#labels,#eCard){display:none!important}body:is(.sell) #bShow{display:none}
+#depth{position:fixed;right:154px;top:66px;width:236px;background:var(--paper);border-radius:6px;padding:12px 16px;box-shadow:0 2px 10px #0004;font-size:14px}
 #depth[hidden]{display:none}
 #depth b{font-size:20px;font-weight:600}
 #depth input{width:100%;height:44px;accent-color:var(--red);margin:0;display:block}
 #depth p{margin:0}
-@media(max-height:480px){#tools{display:grid;grid-template-columns:1fr 1fr}#depth{top:170px}}
-@media(max-width:600px){header{left:10px;top:10px;padding:6px 13px 8px;max-width:62vw}h1{font-size:23px}header p{font-size:13px}#tools{right:10px;top:10px}#tools button{padding:0 12px}#depth{right:10px;top:270px;width:210px}}
+@media(max-height:480px){#tools{display:grid;grid-template-columns:1fr 1fr}#depth{right:270px}}
+@media(max-width:600px){header{left:14px;top:8px;max-width:calc(100vw - 190px)}h1{font-size:23px}header p{font-size:13px}#tools{right:10px;top:62px}#corner{right:10px;top:10px;gap:6px}#langs{right:10px;top:62px}#bLang{padding:0 11px}#tools button{padding:0 12px}#depth{right:138px;top:62px;width:210px}}
 </style>
 <header><h1>บ้านก๋วยจั๊บ</h1><p>แบบจำลองจากภาพถ่ายร้าน <span>เปิด 8:00–16:00 น.</span></p></header>
+<div id="corner"><button id="bLang" aria-expanded="false" title="กด L" aria-label="ภาษา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-6.5 6-6.5 13 0 19M12 2.5c6.5 6 6.5 13 0 19"/></svg><span id="langNow" data-nolang>ไทย</span></button><button id="bMenu" aria-expanded="false" title="กด M">เมนู</button></div>
+<div id="langs" class="langs" data-nolang hidden></div>
 <div id="tools">
 <button id="bCam" aria-pressed="false" title="กด V เพื่อสลับ">โหมด FPS</button>
+<button id="bLook" aria-pressed="true">หันตามเมาส์</button>
 <button id="bDim" aria-pressed="false">บอกขนาด</button>
 <button id="bName" aria-pressed="false">ชื่อจุด</button>
 <button id="bRoof" aria-pressed="false">ถอดหลังคา</button>
-<button id="bNight" aria-pressed="false">กลางคืน</button>
+<button id="bUp" title="กด U">อัปเกรดร้าน</button>
+<button id="bNight" title="เปลี่ยนเวลา">แสงเช้า</button>
+<button id="bHelp">วิธีเล่น</button>
+<button id="bHide" title="กด H">ซ่อนทั้งหมด</button>
 </div>
+<button id="bShow" hidden>แสดงปุ่ม</button>
 <div id="depth" hidden><label for="rD">ระยะจากโต๊ะหน้าถึงแนวรั้ว <br><b id="vD">8.4 ม.</b></label>
 <input id="rD" type="range" min="5" max="25" step="0.1" value="8.4"><p>ระยะที่วัดจริง 8.4 ม. กว้าง 12 ม.</p></div>
 <style>
 #dock{position:fixed;left:0;right:0;bottom:0;padding:26px 16px 14px;background:linear-gradient(#0000,#0009);pointer-events:none}
-#hint{color:#fff;margin:0 0 8px;font-size:14px;text-shadow:0 1px 4px #000}
+#hint.off{opacity:0}#hint{transition:opacity .8s;color:#fff;margin:0 0 8px;font-size:14px;text-shadow:0 1px 4px #000}
 #views{display:flex;gap:8px;overflow-x:auto;pointer-events:auto;padding:4px;margin:-4px;scrollbar-width:none}
-#views button{flex:none;min-height:44px;padding:0 17px;border:0;border-radius:6px;background:var(--paper);cursor:pointer;font-weight:500}
-#views button[aria-current=true]{background:#ffd23e}
+#views button{flex:none;min-height:44px;padding:0 17px;border:0;border-radius:6px;background:#2d170ecc;color:#fff;cursor:pointer;font-weight:500}
+#views button[aria-current=true]{background:#ffd23e;color:var(--ink)}
 #joy{position:fixed;right:22px;bottom:108px;width:112px;height:112px;border-radius:50%;background:#fff5;border:2px solid #fffb;touch-action:none;display:none}
 #joy i{position:absolute;left:33px;top:33px;width:42px;height:42px;border-radius:50%;background:#fffd;box-shadow:0 2px 6px #0005}
 @media(pointer:coarse){body.walk #joy{display:block}}
@@ -55,11 +69,33 @@ header p{margin:0;font-size:14px;line-height:1.4}
 .lb.r{background:var(--red);color:#fff;font-size:19px;font-weight:600}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#8fc3ea;color:var(--ink);padding:24px;font-size:18px}
 </style>
-<div id="labels"></div><div id="joy" aria-hidden="true"><i></i></div>
+<div id="aim" aria-hidden="true"></div><div id="labels"></div><div id="joy" aria-hidden="true"><i></i></div>
 <div id="dock"><p id="hint"></p><nav id="views" aria-label="มุมมอง"></nav></div>
 <style>
-#pop{position:fixed;left:50%;top:58%;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 24px 8px 12px;border:0;border-radius:8px;background:var(--paper);font-weight:600;font-size:19px;cursor:pointer;box-shadow:0 4px 22px #0007;white-space:nowrap}#pop[hidden],#pop .t{display:none}#pop kbd{font-size:22px;background:var(--red);color:#fff;width:42px;height:42px;display:grid;place-items:center;border-radius:6px;margin:0;padding:0}
-@media(pointer:coarse){#pop{padding-left:24px}#pop .k{display:none}#pop .t{display:inline}}
+#pops{position:fixed;left:50%;top:58%;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;gap:9px;pointer-events:none}#pop,#popF{pointer-events:auto;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 24px 8px 12px;border:0;border-radius:8px;background:var(--paper);font-weight:600;font-size:19px;cursor:pointer;box-shadow:0 4px 22px #0007;white-space:nowrap}#pops:has(.stand:not([hidden])){top:70%}#pop[hidden],#popF[hidden],#pops .t{display:none}#popF kbd{background:var(--green)!important}#pops kbd{font-size:22px;background:var(--red);color:#fff;width:42px;height:42px;display:grid;place-items:center;border-radius:6px;margin:0;padding:0}
+@media(pointer:coarse){#pops button{padding-left:24px}#pops kbd,#pops .k{display:none}#pops .t{display:inline}}
+#menu .mh,#upg .mh{background:var(--wood);color:#fff}#upg #uNo{background:var(--paper);color:var(--ink)}#uTop{display:grid;grid-template-columns:auto 1fr;gap:26px;padding:14px 20px;background:#ffd23e}#uTop p{margin:0;font-size:14px}#uTop b{font-size:23px;line-height:1.35;font-weight:600}#uTop .bar{background:#fff9;margin:4px 0}#uBar{height:100%;background:var(--green)}
+#uScroll{overflow-y:auto;padding:0 20px 16px}#uMsg{margin:12px 0 0;font-weight:600;color:var(--green)}#uMsg:empty{display:none}#uList article{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:13px 0;border-bottom:1px solid #e6dccd}#uList article>div{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#uList article>:nth-child(3){grid-column:2;grid-row:1/3}#upg #uList h3{margin:0;font-size:17px}#uList p{margin:0;font-size:15px;line-height:1.45}#uList b{font-weight:600}.pip{display:flex;gap:4px}.pip i{width:20px;height:9px;border-radius:3px;background:#e0d5c4}.pip i.on{background:var(--green)}#upg #uList button{background:var(--green);color:#fff;font-weight:600;min-width:128px}#upg #uList button:disabled{background:#efe8dc;color:#6b5a4c;font-weight:500;cursor:default}#uList em{font-style:normal;color:var(--green);font-weight:600}#upg #uReset{margin-top:16px;font-size:15px}
+#tools #bUp.can,#sell #sUp.can{background:var(--red);color:#fff}
+@media(max-width:600px){#uTop{gap:18px;padding:11px 16px}#uTop b{font-size:19px}#uScroll{padding:0 16px 14px}#uList article{gap:2px 10px}#upg #uList button{min-width:104px;padding:0 9px;font-size:14.5px}}
+#help section{width:min(520px,100%);animation:rise .32s cubic-bezier(.2,.9,.3,1.25)}@keyframes rise{from{transform:translateY(26px) scale(.96);opacity:0}}#help .mh{background:var(--wood);color:#fff}#hLangs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}#hBody{overflow-y:auto;padding:18px 22px 6px}
+.how{display:grid;grid-template-columns:128px 1fr;gap:20px;align-items:center;margin-bottom:20px}#help .how h3{margin:0;font-size:19px}.how p,#hTip{margin:0;line-height:1.5}
+.keys{display:grid;grid-template-columns:repeat(3,38px);gap:5px;justify-content:center}.keys kbd{height:38px;display:grid;place-items:center;margin:0;padding:0;font-size:17px;background:#ffd23e;border-radius:6px;box-shadow:0 3px 0 #d6a50f}.keys kbd:first-child{grid-column:2}.keys kbd:nth-child(2){grid-column:1}
+.mouse{width:50px;height:76px;border:3px solid var(--wood);border-radius:26px;margin:auto;position:relative;background:linear-gradient(90deg,#ffd23e 50%,#fff 50%) top/100% 40% no-repeat,#fff;animation:sway 2.2s ease-in-out infinite}.mouse i{position:absolute;left:19px;top:10px;width:6px;height:14px;border-radius:4px;background:var(--wood)}@keyframes sway{50%{transform:translateX(22px)}0%,100%{transform:translateX(-22px)}}
+.stick{width:84px;height:84px;border-radius:50%;border:3px solid var(--wood);margin:auto;display:grid;place-items:center}.stick i,.swipe i{width:34px;height:34px;border-radius:50%;background:#ffd23e;box-shadow:0 0 0 3px var(--wood);animation:sway 2.2s ease-in-out infinite}.swipe{height:52px;display:grid;place-items:center}
+#hBody ul{list-style:none;margin:0 0 14px;padding:14px 0 0;border-top:1px solid #e6dccd;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}#hBody li{display:flex;align-items:center;gap:4px}#hBody li kbd{font-size:15px;min-width:28px;text-align:center;padding:2px 6px}#help #hTip h3{margin:12px 0 1px;font-size:17px}#hTip p{margin:0}#hTip{padding:2px 0 12px;border-top:1px solid #e6dccd}
+#hNo{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;cursor:pointer;border-top:1px solid #e6dccd}#hNo input{width:20px;height:20px;accent-color:var(--green);margin:0}#help #hOk{background:var(--green);color:#fff;font-size:18px;font-weight:600;min-height:52px;margin:2px 22px 18px}.touch{display:none!important}@media(pointer:coarse){.touch{display:block!important}.how.touch{display:grid!important}.desk{display:none!important}}@media(max-width:420px){.how{grid-template-columns:104px 1fr;gap:14px}.keys{grid-template-columns:repeat(3,31px)}}
+#aim{display:none;position:fixed;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #0008;pointer-events:none;z-index:1}body.aim #aim{display:block}#tools button[hidden]{display:none}
+#note{position:fixed;left:50%;top:112px;transform:translateX(-50%);z-index:4;margin:0;background:var(--green);color:#fff;padding:9px 19px;border-radius:6px;font-weight:500;box-shadow:0 3px 14px #0005;width:max-content;max-width:min(560px,calc(100% - 28px));text-align:center;pointer-events:none}#note[hidden],:is(#menu,#upg,#help)[hidden],#eat[hidden],#eat [hidden]{display:none}
+:is(#menu,#upg,#help){position:fixed;inset:0;z-index:5;background:#0007;display:grid;place-items:center;padding:14px}:is(#menu,#upg,#help) section{background:var(--paper);border-radius:8px;width:min(680px,100%);max-height:calc(100dvh - 28px);display:flex;flex-direction:column;box-shadow:0 10px 50px #0009;overflow:hidden}
+:is(#menu,#upg,#help) .mh{position:static;display:flex;justify-content:space-between;align-items:center;max-width:none;border-radius:0;box-shadow:none;pointer-events:auto;padding:10px 12px 10px 20px}:is(#menu,#upg,#help) h2{font:700 25px/1.6 Mali,cursive;margin:0}:is(#menu,#upg,#help) h3{font-size:16px;font-weight:600;margin:16px 0 8px}
+#mList{overflow-y:auto;padding:14px 20px 16px}:is(#menu,#upg,#help) button{border:0;border-radius:6px;min-height:44px;padding:0 15px;cursor:pointer;background:#f1ebe2;font-weight:500}:is(#menu,#upg,#help) #mNo{background:var(--paper);color:var(--ink)}
+#mDish{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px}#mDish button{display:grid;grid-template-columns:1fr auto;gap:1px 10px;text-align:left;padding:9px 14px}#mDish b{font-weight:600}#mDish small{grid-column:1/-1;font-size:13px;font-weight:400;line-height:1.4}
+#mDrink,#mSnack{display:flex;flex-wrap:wrap;gap:7px}#mDrink span,#mSnack span{font-size:14px;font-weight:400}:is(#menu,#upg,#help) [aria-pressed=true]{background:#ffd23e}:is(#menu,#upg,#help) #mOk{background:var(--green);color:#fff;font-size:18px;font-weight:600;min-height:52px;margin:0 20px 16px}
+body.eat :is(#dock,#pops,#joy){display:none!important}
+#eat{position:fixed;inset:0;z-index:3;pointer-events:none}#eCard{position:absolute;left:16px;top:112px;width:236px;background:#fff;border-radius:4px;padding:11px 15px 12px;box-shadow:0 4px 18px #0006}#eCard h2{font-size:17px;line-height:1.35;margin:0 0 8px;font-weight:600}#eLeft{height:100%;background:var(--red)}#eTaste p{margin:7px 0 0;display:flex;justify-content:space-between;align-items:center;font-size:15px;line-height:1.3}#eTaste span{display:flex;gap:4px}#eTaste i{width:19px;height:11px;border-radius:3px;background:#e9e2d8}#eTaste i.on{background:var(--red)}
+#eDock{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 14px;background:linear-gradient(#0000,#000a);display:flex;gap:10px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}#eBtn,#eAct{display:flex;gap:7px;flex-wrap:wrap}#eAct{margin-left:auto}#eat button{pointer-events:auto;cursor:pointer;border:0;border-radius:6px;min-height:46px;padding:0 14px;background:var(--paper);font-weight:500;box-shadow:0 2px 10px #0004}#eat button:disabled{opacity:.6}#eat #eBite,#eat #eMore{background:var(--green);color:#fff;font-weight:600;padding:0 24px}#eBite kbd{color:var(--ink)}
+@media(max-width:600px){#eCard{left:10px;top:112px;width:190px;padding:9px 11px}#eTaste i{width:14px}#note{top:auto;bottom:210px}#eat button{padding:0 11px;font-size:15px}}
 body.sell :is(header,#tools,#depth,#dock,#labels,#joy){display:none!important}
 #sell[hidden],#ticket[hidden],#say[hidden]{display:none}
 #sell{position:fixed;inset:0;pointer-events:none;z-index:3}#sell button{pointer-events:auto;cursor:pointer;border:0;border-radius:6px;min-height:44px;padding:0 15px;background:var(--paper);font-weight:500;box-shadow:0 2px 10px #0004}
@@ -74,20 +110,44 @@ body.sell :is(header,#tools,#depth,#dock,#labels,#joy){display:none!important}
 #tags i{position:fixed;left:0;top:0;font-style:normal;font-size:13px;font-weight:500;line-height:1.4;padding:1px 7px;border-radius:4px;background:#23160fd0;color:#fff;white-space:nowrap}#tags i.hot{background:#ffd23e;color:var(--ink)}
 @media(min-width:900px){#tray button{flex:1 0 auto;min-width:max-content;padding:0 6px;font-size:14px;white-space:nowrap}#tray kbd{margin-right:5px;padding:1px 5px}}
 @media(pointer:coarse){kbd{display:none}}
-@media(max-width:600px){#ticket{width:200px;padding:9px 11px 11px;left:10px;top:10px}#ticket h2{font-size:15px}#ticket li{font-size:13px;padding:1px 7px}#till{right:10px;top:10px;flex-direction:column;align-items:flex-end}#say{top:auto;bottom:166px;width:max-content}#acts{gap:5px}#sell #acts button{padding:0 7px;font-size:14px}#sell #sServe{padding:0 11px!important}#tags i{padding:0 5px}}
+@media(max-width:600px){#ticket{width:200px;padding:9px 11px 11px;left:10px;top:10px}#ticket h2{font-size:15px}#ticket li{font-size:13px;padding:1px 7px}#till{right:10px;top:10px;flex-direction:column;align-items:flex-end}#say{top:auto;bottom:166px;width:max-content}#acts{gap:5px}#acts{gap:4px!important}#sell #acts button{padding:0 6px;font-size:13.5px}#sell #sServe{padding:0 9px!important}#tags i{padding:0 5px}}
 </style>
-<button id="pop" hidden><kbd>E</kbd><span class="k">กด E เพื่อเริ่มขาย</span><span class="t">แตะเพื่อเริ่มขาย</span></button>
+<div id="pops"><button id="pop" hidden><kbd>E</kbd><span class="k" id="popK">กด E เพื่อเริ่มขาย</span><span class="t" id="popT">แตะเพื่อเริ่มขาย</span></button>
+<button id="popF" hidden><kbd>F</kbd><span class="k">กด F เพื่อสั่งอาหาร</span><span class="t">แตะเพื่อสั่งอาหาร</span></button></div>
+<p id="note" role="status" hidden></p>
+<div id="menu" hidden><section role="dialog" aria-label="สั่งอาหาร"><div class="mh"><h2>สั่งอะไรดี</h2><button id="mNo">ปิด</button></div><div id="mList"><div id="mDish"></div><h3>เครื่องดื่ม เลือกหรือไม่เลือกก็ได้</h3><div id="mDrink"></div><h3>ขนม เลือกหรือไม่เลือกก็ได้</h3><div id="mSnack"></div></div><button id="mOk">สั่งเลย</button></section></div>
+<div id="upg" hidden><section role="dialog" aria-label="อัปเกรดร้าน"><div class="mh"><h2>อัปเกรดร้าน</h2><button id="uNo">ปิด</button></div>
+<div id="uTop"><div><p>เงินในร้าน</p><b><span id="uCash">0</span> บาท</b></div><div><p>ระดับร้าน</p><b id="uRank"></b><div class="bar"><div id="uBar"></div></div><p id="uCnt"></p></div></div>
+<div id="uScroll"><p id="uMsg" role="status"></p><div id="uList"></div><button id="uReset">เริ่มร้านใหม่</button></div></section></div>
+<div id="help" hidden><section role="dialog" aria-label="วิธีเดินในร้าน"><div class="mh"><h2>เดินชมร้านกันเลย</h2></div>
+<div id="hBody"><div id="hLangs" class="langs" data-nolang></div>
+<div class="how desk"><div class="keys" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><div><h3>เดิน</h3><p>กด W A S D กด Shift ค้างเพื่อวิ่ง</p></div></div>
+<div class="how touch"><div class="stick" aria-hidden="true"><i></i></div><div><h3>เดิน</h3><p>ใช้คันโยกมุมขวาล่าง หรือแตะพื้นตรงจุดที่อยากไป ลากนิ้วเลยขอบคันโยกเพื่อวิ่ง</p></div></div>
+<div class="how desk"><div class="mouse" aria-hidden="true"><i></i></div><div><h3>หันมอง</h3><p>ขยับเมาส์ได้เลย ถ้ายังไม่หันให้คลิกที่ภาพ 1 ครั้ง กด Esc เมื่ออยากได้เคอร์เซอร์คืน</p></div></div>
+<div class="how touch"><div class="swipe" aria-hidden="true"><i></i></div><div><h3>หันมอง</h3><p>ใช้นิ้วลากบนจอไปทางที่อยากดู</p></div></div>
+<ul class="desk"><li><kbd>E</kbd>เริ่มขาย หรือนั่งเก้าอี้</li><li><kbd>F</kbd>สั่งอาหาร</li><li><kbd>V</kbd>สลับ FPS กับ TPS</li><li><kbd>M</kbd>เปิดเมนู</li></ul>
+<div class="touch" id="hTip"><h3>ขายก๋วยจั๊บ</h3><p>เดินเข้าใกล้เคาน์เตอร์ แตะ "เริ่มขาย" แล้วแตะหม้อหรือปุ่มด้านล่างให้ครบตามใบออเดอร์ จากนั้นแตะ "เสิร์ฟ"</p>
+<h3>เล่นเป็นลูกค้า</h3><p>แตะ "สั่งอาหาร" ที่หน้าเคาน์เตอร์ ยกถาดไปแตะเก้าอี้เพื่อนั่ง แตะโถเพื่อปรุงรส แล้วแตะชามเพื่อกิน</p>
+<h3>อื่น ๆ</h3><p>แตะ "เมนู" มุมขวาบน เพื่ออัปเกรดร้าน เปลี่ยนมุมมอง หรือเปลี่ยนแสง</p></div>
+</div><label id="hNo"><input type="checkbox" id="hNever">ไม่ต้องแสดงอีก</label><button id="hOk">เข้าใจแล้ว เริ่มเดิน</button></section></div>
+<div id="eat" hidden><div id="eCard"><h2 id="eName"></h2><div class="bar"><div id="eLeft"></div></div><div id="eTaste"></div></div>
+<div id="eDock"><div id="eBtn"></div><div id="eAct"><button id="eUp"><kbd>E</kbd>ลุก</button><button id="eMore" hidden>สั่งเพิ่ม</button><button id="eBite"><kbd>Space</kbd>ตักกิน</button></div></div></div>
 <div id="sell" hidden><div id="tags"></div>
 <div id="ticket" hidden><div class="bar"><div id="pat"></div></div><div id="ord"></div></div>
-<div id="till"><p>ขายได้ <b id="cash">0</b> บาท<br>เสิร์ฟแล้ว <span id="cnt">0</span> คน</p><button id="sExit">ออกจากเคาน์เตอร์</button></div>
+<div id="till"><p>เงิน <b id="cash">0</b> บาท<br>เสิร์ฟแล้ว <span id="cnt">0</span> คน</p><button id="sUp">อัปเกรดร้าน</button><button id="sExit">ออกจากเคาน์เตอร์</button></div>
 <p id="say" role="status" hidden></p>
-<div id="desk"><div id="acts"><button id="stS">เตาซ้ายมือ</button><button id="stF">วัตถุดิบ</button><button id="stD">ชงน้ำ</button><button id="stC">ตู้แช่</button><button id="sDump">เททิ้ง</button><button id="sServe">เสิร์ฟ</button></div><div id="tray"></div></div></div>
+<div id="desk"><div id="acts"><button id="stS">เตาซ้ายมือ</button><button id="stF">วัตถุดิบ</button><button id="stD">ชงน้ำ</button><button id="stC">ตู้แช่</button><button id="stN">ขนม</button><button id="sDump">เททิ้ง</button><button id="sServe">เสิร์ฟ</button></div><div id="tray"></div></div></div>
 <div id="load">กำลังจัดร้าน…</div>
+<script src="lang.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="kit.js"></script>
+<script src="models.js"></script>
+<script src="model.js"></script>
 <script src="post.js"></script>
 <script src="player.js"></script>
 <script src="shop.js"></script>
+<script src="upgrade.js"></script>
 <script src="sell.js"></script>
+<script src="eat.js"></script>
 <script src="app.js"></script>
 </body></html>

@@ -10,10 +10,13 @@ const std=(color,o={})=>{const {tile,...p}=o;const m=new T.MeshStandardMaterial(
 const woodC=(base,dark)=>canvas(512,512,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<150;i++){g.strokeStyle=dark;g.globalAlpha=rnd(.05,.3);g.lineWidth=rnd(.6,3);const y=rnd(h),a=rnd(2,9),p=rnd(6);g.beginPath();for(let x=0;x<=w;x+=16)g.lineTo(x,y+Math.sin(x/w*6.283+p)*a);g.stroke()}g.globalAlpha=1});
 const rib=(base,line,n,glow)=>canvas(256,256,(g,w)=>{g.fillStyle=base;g.fillRect(0,0,w,w);const s=w/n;for(let i=0;i<n;i++){const q=g.createLinearGradient(i*s,0,i*s+s,0);q.addColorStop(0,line);q.addColorStop(.3,'rgba(0,0,0,0)');q.addColorStop(.55,glow);q.addColorStop(.8,'rgba(0,0,0,0)');q.addColorStop(1,line);g.fillStyle=q;g.fillRect(i*s,0,s,w)}for(let i=0;i<70;i++){g.globalAlpha=rnd(.02,.07);g.fillStyle=i%2?'#000':'#fff';g.fillRect(rnd(w),0,rnd(1,5),w)}g.globalAlpha=1});
 const leaf=c=>std(c,{side:2,vertexColors:true,roughness:.55,emissive:c,emissiveIntensity:.07});
+// faint trowel marks and stains for painted walls; the material colour tints it
+const plaster=tex(canvas(512,512,(g,w)=>{g.fillStyle='#f4f3f0';g.fillRect(0,0,w,w);speck(g,w,w,120,['#d5d0c6','#ffffff','#c9c4ba'],25,130);speck(g,w,w,5000,['#b9b4aa','#fff'],.8,2)}));
+const mottle=tex(canvas(128,128,(g,w)=>{g.fillStyle='#d8cfc8';g.fillRect(0,0,w,w);speck(g,w,w,70,['#6e4a38','#ffffff','#94705a'],6,26);speck(g,w,w,500,['#3a2016','#fff'],1,3)}));
 const M={
  concrete:std('#fff',{tile:7,roughness:.95,map:tex(canvas(1024,1024,(g,w)=>{g.fillStyle='#807d77';g.fillRect(0,0,w,w);speck(g,w,w,260,['#5f5d59','#a19d95','#6d6960'],30,170);speck(g,w,w,9000,['#333','#ddd'],.8,2.2);g.strokeStyle='#5b5853';g.lineWidth=1.4;for(let k=0;k<4;k++){let x=rnd(w),y=rnd(w);g.beginPath();g.moveTo(x,y);for(let i=0;i<22;i++)g.lineTo(x+=rnd(-9,14),y+=rnd(4,22));g.stroke()}}))}),
  road:std('#fff',{tile:6,roughness:1,map:tex(canvas(512,512,(g,w)=>{g.fillStyle='#8b8780';g.fillRect(0,0,w,w);speck(g,w,w,260,['#6d6963','#a19c92'],8,60);speck(g,w,w,7000,['#444','#eee'],.6,1.8)}))}),
- floor:std('#fff',{tile:2,roughness:.6,map:tex(canvas(1024,1024,(g,w)=>{const n=10,s=w/n;for(let r=0;r<n;r++)for(let c=0;c<2;c++){g.fillStyle=`hsl(20 ${rnd(13,18)}% ${rnd(43,48)}%)`;const o=(r%2)*w/4;for(const x of[c*w/2+o,c*w/2+o-w])g.fillRect(x,r*s,w/2-2,s-2)}g.globalCompositeOperation='multiply';g.globalAlpha=.35;g.drawImage(woodC('#fff','#7a5a48'),0,0,w,w)}))}),
+ floor:std('#fff',{tile:2,roughness:.4,map:tex(canvas(1024,1024,(g,w)=>{const n=10,s=w/n;for(let r=0;r<n;r++)for(let c=0;c<2;c++){g.fillStyle=`hsl(20 ${rnd(13,18)}% ${rnd(43,48)}%)`;const o=(r%2)*w/4;for(const x of[c*w/2+o,c*w/2+o-w])g.fillRect(x,r*s,w/2-2,s-2)}g.globalCompositeOperation='multiply';g.globalAlpha=.35;g.drawImage(woodC('#fff','#7a5a48'),0,0,w,w)}))}),
  table:std('#fff',{tile:1.3,roughness:.42,map:tex(woodC('#c9803f','#7a3a10'))}),
  brown:std('#fff',{tile:1.5,map:tex(woodC('#7b3f27','#3c1809'))}),
  timber:std('#fff',{tile:2,map:tex(canvas(512,512,(g,w)=>{g.drawImage(woodC('#b9743c','#774014'),0,0);g.fillStyle='#6b3a16';for(let i=0;i<10;i++)g.fillRect(i*w/10,0,3,w)}))}),
@@ -25,7 +28,7 @@ const M={
  blueroof:std('#fff',{tile:1.4,map:tex(rib('#3f8fd4','rgba(15,60,120,.6)',7,'rgba(190,225,255,.5)'))}),
  shutter:std('#fff',{tile:1.4,map:tex((()=>{const c=rib('#8c7569','rgba(60,45,40,.5)',12,'rgba(210,190,180,.4)');return canvas(256,256,g=>{g.translate(256,0);g.rotate(Math.PI/2);g.drawImage(c,0,0)})})())}),
  plank:std('#fff',{tile:1.6,map:tex(canvas(256,256,(g,w)=>{g.fillStyle='#eeefe6';g.fillRect(0,0,w,w);g.fillStyle='#b9bcb0';for(let i=0;i<8;i++)g.fillRect(0,i*32,w,2)}))}),
- wall:std('#e9ead9'),white:std('#f1f1ee'),neigh:std('#e6e8ea'),pinkw:std('#d9b8a6'),pink:std('#cfa396'),lime:std('#b9c93a'),
+ wall:std('#f1f0df',{tile:3,map:plaster}),white:std('#f8f8f5',{tile:3,map:plaster}),neigh:std('#eceef0',{tile:4,map:plaster}),pinkw:std('#e2bfac',{tile:4,map:plaster}),pink:std('#d9a99b',{tile:4,map:plaster}),win:std('#31465a',{roughness:.06,metalness:.75}),lime:std('#b9c93a'),
  steel:std('#6f757d',{metalness:.3,roughness:.5}),dark:std('#26262a'),alu:std('#dfe5ea',{roughness:.4}),grey:std('#8d9094'),
  glass:std('#9fc0b8',{transparent:true,opacity:.24,roughness:.05,metalness:.2,side:2,depthWrite:false}),frost:std('#e3e8e2',{transparent:true,opacity:.86}),
  trim:std('#cfe08f'),roof:std('#8b8078',{roughness:.95}),green:std('#1b8f47'),mat:std('#1f5a33',{roughness:1}),awn:std('#5fc299'),ngate:std('#79b98a'),
@@ -88,6 +91,6 @@ class Kit{
    const h=new T.Mesh(g,m);h.castShadow=!m.transparent||m===M.mesh;h.receiveShadow=true;G.add(h)}return G}
 }
 const grain=new Set([M.table,M.walnut,M.brown,M.oldwood]);
-for(const[n,b]of Object.entries({concrete:.012,road:.01,floor:.006,table:.003,brown:.006,timber:.012,cream:.03,maroon:.03,sheet:.04,blueroof:.03,shutter:.03,plank:.01,sheetG:.02,walnut:.002,oldwood:.006})){M[n].bumpMap=M[n].map;M[n].bumpScale=b}
+for(const[n,b]of Object.entries({concrete:.012,road:.01,floor:.006,table:.003,brown:.006,timber:.012,cream:.03,maroon:.03,sheet:.04,blueroof:.03,shutter:.03,plank:.01,sheetG:.02,wall:.004,white:.004,neigh:.008,pinkw:.008,pink:.008,walnut:.002,oldwood:.006})){M[n].bumpMap=M[n].map;M[n].bumpScale=b}
 M.tile=std('#fff',{tile:1.6,roughness:.85,map:tex(canvas(256,256,(g,w)=>{g.fillStyle='#a5533a';g.fillRect(0,0,w,w);for(let r=0;r<8;r++)for(let c=0;c<8;c++){g.fillStyle=`hsl(${rnd(10,18)} ${rnd(42,52)}% ${rnd(36,46)}%)`;g.beginPath();g.ellipse(c*32+16+(r%2)*0,r*32+12,15,18,0,0,7);g.fill();g.fillStyle='#0003';g.fillRect(c*32,r*32+27,32,4)}}))});
 M.grass=std('#fff',{tile:9,roughness:1,map:tex(canvas(512,512,(g,w)=>{g.fillStyle='#7f8a52';g.fillRect(0,0,w,w);speck(g,w,w,160,['#5e7139','#a39a6b','#6f7f42'],20,110);speck(g,w,w,9000,['#3f5426','#b3b377'],.8,2.4)}))});
